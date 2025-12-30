@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelCore SMP | Official Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon: #DAFF01; --dark: #020617; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--dark); color: white; scroll-behavior: smooth; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+
+        .bg-animate {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #111827 0%, #020617 100%);
+        }
+        
+        .particle {
+            position: absolute; background: var(--neon); border-radius: 50%; opacity: 0.2;
+            filter: blur(1px); animation: move 15s linear infinite;
+        }
+
+        @keyframes move {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-10vh); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: var(--neon);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(218, 255, 1, 0.1);
+        }
+        
+        .neon-text { color: var(--neon); text-shadow: 0 0 10px rgba(218, 255, 1, 0.3); }
+        .bg-neon { background-color: var(--neon); }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animate" id="particle-container"></div>
+
+    <nav class="fixed w-full z-50 bg-black/50 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-black tracking-tighter neon-text italic">PIXELCORE</div>
+            <div class="hidden md:flex space-x-8 text-[10px] font-bold uppercase tracking-widest">
+                <a href="#home" class="hover:text-[#DAFF01] transition">Home</a>
+                <a href="#network" class="hover:text-[#DAFF01] transition">Network</a>
+                <a href="#store" class="hover:text-[#DAFF01] transition">Store</a>
+                <a href="#about" class="hover:text-[#DAFF01] transition">About</a>
+            </div>
+            <a href="https://discord.gg/RtcrJaVSEf" class="bg-[#DAFF01] text-black px-6 py-2 rounded font-black text-xs hover:scale-105 transition">JOIN DISCORD</a>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6 text-center">
+        <div>
+            <h1 class="text-6xl md:text-9xl font-black italic mb-4 leading-none tracking-tighter">PIXEL<span class="neon-text">CORE</span></h1>
+            <p class="text-slate-400 text-xs md:text-sm uppercase tracking-[0.5em] mb-12">Lifesteal • Survival • Minigames</p>
+            
+            <button onclick="copyIP()" class="group glass-card px-8 py-4 rounded-xl flex items-center gap-4 relative mx-auto">
+                <span id="ipText" class="text-lg font-mono font-bold tracking-widest">playpixellmc.aternos.me</span>
+                <i data-lucide="copy" class="w-5 h-5 text-neon"></i>
+                <div id="copyToast" class="absolute -top-12 left-1/2 -translate-x-1/2 bg-[#DAFF01] text-black px-4 py-1 rounded text-xs font-bold opacity-0 transition-opacity">COPIED!</div>
+            </button>
+        </div>
+    </section>
+
+    <section id="network" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-4xl font-black mb-16 italic uppercase tracking-widest underline decoration-neon underline-offset-8">GAME <span class="neon-text">MODES</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                <div class="glass-card p-8 rounded-3xl border-l-4 border-red-500">
+                    <i data-lucide="heart-pulse" class="w-10 h-10 text-red-500 mb-4"></i>
+                    <h3 class="text-2xl font-black mb-2 italic">LIFESTEAL SMP</h3>
+                    <p class="text-slate-400 text-sm italic mb-4">The ultimate combat experience. Kill players to gain hearts, but lose them all and you're banned!</p>
+                    <span class="text-red-400 font-bold text-xs uppercase flex items-center gap-2"><span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span> Online</span>
+                </div>
+                <div class="glass-card p-8 rounded-3xl border-l-4 border-neon">
+                    <i data-lucide="pickaxe" class="w-10 h-10 text-neon mb-4"></i>
+                    <h3 class="text-2xl font-black mb-2 italic">SURVIVAL SMP</h3>
+                    <p class="text-slate-400 text-sm italic mb-4">A balanced economy-based survival. Claims, custom trades, and amazing building events.</p>
+                    <span class="text-neon font-bold text-xs uppercase flex items-center gap-2"><span class="w-2 h-2 bg-neon rounded-full animate-pulse"></span> Online</span>
+                </div>
+                <div class="glass-card p-8 rounded-3xl border-l-4 border-blue-500 opacity-80">
+                    <i data-lucide="bed" class="w-10 h-10 text-blue-500 mb-4"></i>
+                    <h3 class="text-2xl font-black mb-2 italic">BEDWARS</h3>
+                    <p class="text-slate-400 text-sm italic mb-4">Strategic minigame action. Protect your base and destroy enemy beds to win.</p>
+                    <span class="text-blue-400 font-bold text-xs uppercase">Coming Soon</span>
+                </div>
+                <div class="glass-card p-8 rounded-3xl border-l-4 border-purple-500 opacity-80">
+                    <i data-lucide="gamepad-2" class="w-10 h-10 text-purple-500 mb-4"></i>
+                    <h3 class="text-2xl font-black mb-2 italic">ARCADE GAMES</h3>
+                    <p class="text-slate-400 text-sm italic mb-4">Short, fun minigames including TNT Run, Spleef, and custom Parkour maps.</p>
+                    <span class="text-purple-400 font-bold text-xs uppercase">Development</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="store" class="py-24 px-6 bg-black/30">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-black mb-16 text-center italic uppercase tracking-widest underline decoration-neon underline-offset-8">SERVER <span class="neon-text">STORE</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+                <script>
+                    const ranks = [
+                        { name: "Star", price: "9", perks: ["Colored name", "Chat tag", "/hat"] },
+                        { name: "Sword", price: "19", perks: ["All Star perks", "/nick", "+1 Key"] },
+                        { name: "VIP", price: "29", perks: ["/feed", "Discord role", "Green glow"] },
+                        { name: "King", price: "49", perks: ["VIP perks", "Name sparkles", "Private vault"] },
+                        { name: "Knight", price: "69", perks: ["/fly in spawn", "Nickname color", "/ptime"] },
+                        { name: "Legend", price: "89", perks: ["Knight perks", "/craft", "+2 Keys"] },
+                        { name: "Elite", price: "109", perks: ["Elite Room Access", "/repair item"] },
+                        { name: "Lord", price: "149", perks: ["/god in spawn", "Unique pet skin"] },
+                        { name: "MVP", price: "179", perks: ["Trail effects", "Golden glow", "Name particles"] },
+                        { name: "Pro", price: "199", perks: ["Disguise perks", "Leaderboard badge"] },
+                        { name: "Skull", price: "249", perks: ["Everything Above", "Custom Armor", "Premium Crate"], hot: true }
+                    ];
+
+                    document.write(ranks.map(r => `
+                        <div class="glass-card p-8 rounded-2xl flex flex-col ${r.hot ? 'border-neon border-2 scale-105' : ''}">
+                            <h4 class="text-2xl font-black mb-1 uppercase tracking-tighter">${r.name}</h4>
+                            <p class="text-neon font-black text-2xl mb-6 italic">₹${r.price}</p>
+                            <div class="h-px bg-white/10 w-full mb-6"></div>
+                            <ul class="space-y-4 mb-8 flex-grow">
+                                ${r.perks.map(p => `<li class="text-[11px] text-slate-400 flex items-start gap-3"><i data-lucide="check" class="w-3 h-3 text-neon mt-0.5"></i> ${p}</li>`).join('')}
+                            </ul>
+                            <a href="https://tally.so/r/wARAEz" class="block text-center py-3 bg-white/5 rounded font-black text-[10px] hover:bg-neon hover:text-black transition uppercase tracking-[0.2em]">Buy Rank</a>
+                        </div>
+                    `).join(''));
+                </script>
+            </div>
+
+            <div class="text-center mb-12 italic"><h3 class="text-3xl font-black italic underline decoration-white underline-offset-4">CRATE <span class="neon-text">KEYS</span></h3></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <script>
+                    const keys = [
+                        {n: "Vote Key", p: "15"}, {n: "Epic Key", p: "39"}, {n: "Rare Key", p: "49"},
+                        {n: "Monthly Key", p: "69"}, {n: "Party Key", p: "79"}, {n: "God Key", p: "99"}
+                    ];
+                    document.write(keys.map(k => `
+                        <div class="glass-card p-6 rounded-2xl flex items-center justify-between group">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-neon/10 flex items-center justify-center"><i data-lucide="key" class="w-5 h-5 text-neon"></i></div>
+                                <div>
+                                    <h4 class="text-xs font-bold uppercase tracking-tight">${k.n}</h4>
+                                    <p class="text-neon font-black italic">₹${k.p}</p>
+                                </div>
+                            </div>
+                            <a href="https://discord.gg/RtcrJaVSEf" class="bg-white/10 px-4 py-2 rounded text-[10px] font-black uppercase tracking-widest hover:bg-neon hover:text-black transition">Buy Now</a>
+                        </div>
+                    `).join(''));
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 px-6">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-4xl font-black mb-8 italic uppercase tracking-widest underline decoration-neon underline-offset-8">THE <span class="neon-text">TEAM</span></h2>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 p-4 glass-card rounded-xl">
+                        <div class="w-10 h-10 bg-neon rounded-full flex items-center justify-center text-black font-black">P</div>
+                        <div><p class="font-bold text-sm">Power_Playzz</p><p class="text-[10px] text-slate-500 uppercase">Owner & Founder</p></div>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 glass-card rounded-xl">
+                        <div class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center font-black">PR</div>
+                        <div><p class="font-bold text-sm">PR GAMING</p><p class="text-[10px] text-slate-500 uppercase">Director</p></div>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 glass-card rounded-xl">
+                        <div class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center font-black">W</div>
+                        <div><p class="font-bold text-sm">WARRIOR___YT</p><p class="text-[10px] text-slate-500 uppercase">Helper</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card p-10 rounded-3xl border-dashed border-2 border-white/10">
+                <h3 class="text-xl font-bold mb-6 italic neon-text uppercase tracking-widest underline underline-offset-4">Contact</h3>
+                <div class="space-y-6">
+                    <a href="mailto:notmayank285@gmail.com" class="flex items-center gap-3 text-sm hover:text-neon transition"><i data-lucide="mail" class="w-5 h-5"></i> notmayank285@gmail.com</a>
+                    <a href="https://www.instagram.com/itz.me_rajput07" class="flex items-center gap-3 text-sm hover:text-neon transition"><i data-lucide="instagram" class="w-5 h-5"></i> @itz.me_rajput07</a>
+                    <a href="https://discord.gg/RtcrJaVSEf" class="flex items-center gap-3 text-sm hover:text-neon transition"><i data-lucide="message-square" class="w-5 h-5"></i> Official Discord</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-[10px] text-slate-700 uppercase tracking-[0.5em] border-t border-white/5">
+        <p>&copy; 2024 PixelCore SMP Network • Managed by Power_Playzz</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        function copyIP() {
+            navigator.clipboard.writeText("playpixellmc.aternos.me");
+            const t = document.getElementById('copyToast');
+            t.style.opacity = '1';
+            setTimeout(() => t.style.opacity = '0', 2000);
+        }
+        const container = document.getElementById('particle-container');
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.width = Math.random() * 3 + 'px';
+            p.style.height = p.style.width;
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(p);
+        }
+    </script>
+</body>
+</html>
